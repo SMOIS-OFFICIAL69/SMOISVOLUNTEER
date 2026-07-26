@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SMOIS Volunteer - ระบบสะสมชั่วโมงกิจกรรมนักศึกษา สโมสรนักศึกษาและนิสิต สะสมชั่วโมง ตรวจสอบสถานะ และออกใบประกาศนียบัตรดิจิทัล">
+  <title>SMOIS Volunteer - ระบบสะสมชั่วโมงกิจกรรมนักศึกษา</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Prompt & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- Top Sticky Navbar -->
+  <header class="navbar no-print">
+    <div class="container navbar-inner">
+      <div class="brand-logo">
+        <div class="logo-badge">
+          <i class="fas fa-hand-holding-heart"></i>
+        </div>
+        <div class="brand-text">
+          SMOIS <span>VOLUNTEER</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="nav-links" id="navLinksContainer">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Role Switcher & Theme Controls -->
+      <div class="nav-actions" id="navActionsContainer">
+        <!-- Rendered dynamically by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Layout Container -->
+  <main class="container">
+    
+    <!-- User Banner Section (Profile & Summary Stats) -->
+    <div id="headerBannerContainer">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Active Tab Dynamic Content -->
+    <div id="mainContentArea">
+      <!-- Rendered by JS -->
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       MODAL 1: Submit Claim Hours Form
+       ========================================================================== -->
+  <div class="modal-overlay" id="claimModalOverlay">
+    <div class="modal-content glass-panel">
+      <button class="modal-close-btn" onclick="closeClaimModal()">&times;</button>
+      
+      <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.25rem;">
+        <i class="fas fa-file-upload" style="color:var(--primary);"></i> แบบฟอร์มยื่นขอสะสมชั่วโมงกิจกรรม
+      </h3>
+      <p style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:1.5rem;">
+        กรอกข้อมูลกิจกรรมภายนอก มหาวิทยาลัย หรือกิจกรรมที่ต้องการอนุมัติย้อนหลัง
+      </p>
+
+      <form id="claimForm" onsubmit="handleClaimSubmit(event)">
+        <div class="form-group">
+          <label class="form-label">ชื่อโครงการ / กิจกรรม <span style="color:var(--accent-rose);">*</span></label>
+          <input type="text" class="form-input" id="claimTitle" required placeholder="เช่น จิตอาสาช่วยงานลงทะเบียน Open House 2026">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">หมวดหมู่กิจกรรม <span style="color:var(--accent-rose);">*</span></label>
+            <select class="form-select" id="claimCategory" required>
+              <option value="volunteer">จิตอาสาและบำเพ็ญประโยชน์</option>
+              <option value="academic">วิชาการและพัฒนาทักษะ</option>
+              <option value="sports">กีฬา สุขภาพ และนันทนาการ</option>
+              <option value="culture">ศิลปวัฒนธรรมและภูมิปัญญา</option>
+              <option value="general">กิจกรรมทั่วไปและเสริมสร้างคุณธรรม</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label">จำนวนชั่วโมงที่ยื่นขอ <span style="color:var(--accent-rose);">*</span></label>
+            <input type="number" class="form-input" id="claimHours" min="1" max="50" value="6" required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">วันที่ทำกิจกรรม <span style="color:var(--accent-rose);">*</span></label>
+            <input type="text" class="form-input" id="claimDate" placeholder="เช่น 15 สิงหาคม 2026" required>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">องค์กร / หน่วยงานที่จัด <span style="color:var(--accent-rose);">*</span></label>
+            <input type="text" class="form-input" id="claimOrg" placeholder="เช่น สโมสรนักศึกษา / สภากาชาดไทย" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">รายละเอียดสรุปสิ่งที่เรียนรู้หรือปฏิบัติงาน</label>
+          <textarea class="form-textarea" id="claimDesc" rows="3" placeholder="อธิบายงานที่ได้รับมอบหมาย หน้าที่ความรับผิดชอบ..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">แนบหลักฐานรูปภาพ / ใบประกาศ / เกียรติบัตร</label>
+          <div class="file-upload-box" onclick="document.getElementById('proofFileInput').click()">
+            <i class="fas fa-cloud-upload-alt" style="font-size:2rem; color:var(--primary); margin-bottom:0.5rem;"></i>
+            <div style="font-size:0.9rem; font-weight:600;" id="fileUploadLabel">คลิกเพื่อเลือกไฟล์รูปภาพหลักฐาน (JPG, PNG, PDF)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">รองรับไฟล์ขนาดไม่เกิน 10MB</div>
+            <input type="file" id="proofFileInput" style="display:none;" onchange="document.getElementById('fileUploadLabel').innerText = 'เลือกไฟล์เรียบร้อย: ' + this.files[0].name">
+          </div>
+        </div>
+
+        <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="closeClaimModal()" style="flex:1;">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary" style="flex:2;">
+            <i class="fas fa-paper-plane"></i> ส่งคำร้องขออนุมัติ
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODAL 2: Event E-Pass & QR Code
+       ========================================================================== -->
+  <div class="modal-overlay" id="ePassModalOverlay">
+    <div class="modal-content glass-panel" style="max-width:450px;">
+      <button class="modal-close-btn" onclick="closeEPassModal()">&times;</button>
+      <div id="ePassModalBody">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
