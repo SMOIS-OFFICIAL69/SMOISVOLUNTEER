@@ -1,22 +1,27 @@
 <!DOCTYPE html>
 <html lang="th" data-theme="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="SMOIS Volunteer - ระบบสะสมชั่วโมงกิจกรรมนักศึกษา สโมสรนักศึกษาและนิสิต สะสมชั่วโมง ตรวจสอบสถานะ และออกใบประกาศนียบัตรดิจิทัล">
+  <meta name="description"
+    content="SMOIS Volunteer - ระบบสะสมชั่วโมงกิจกรรมนักศึกษา สโมสรนักศึกษาและนิสิต สะสมชั่วโมง ตรวจสอบสถานะ และออกใบประกาศนียบัตรดิจิทัล">
   <title>SMOIS Volunteer - ระบบสะสมชั่วโมงกิจกรรมนักศึกษา</title>
-  
+
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <!-- Google Fonts: Prompt & Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
 </head>
+
 <body>
 
   <!-- Top Sticky Navbar -->
@@ -45,7 +50,7 @@
 
   <!-- Main App Layout Container -->
   <main class="container">
-    
+
     <!-- User Banner Section (Profile & Summary Stats) -->
     <div id="headerBannerContainer">
       <!-- Rendered by JS -->
@@ -64,7 +69,7 @@
   <div class="modal-overlay" id="claimModalOverlay">
     <div class="modal-content glass-panel">
       <button class="modal-close-btn" onclick="closeClaimModal()">&times;</button>
-      
+
       <h3 style="font-size:1.25rem; font-weight:700; margin-bottom:0.25rem;">
         <i class="fas fa-file-upload" style="color:var(--primary);"></i> แบบฟอร์มยื่นขอสะสมชั่วโมงกิจกรรม
       </h3>
@@ -75,7 +80,8 @@
       <form id="claimForm" onsubmit="handleClaimSubmit(event)">
         <div class="form-group">
           <label class="form-label">ชื่อโครงการ / กิจกรรม <span style="color:var(--accent-rose);">*</span></label>
-          <input type="text" class="form-input" id="claimTitle" required placeholder="เช่น จิตอาสาช่วยงานลงทะเบียน Open House 2026">
+          <input type="text" class="form-input" id="claimTitle" required
+            placeholder="เช่น จิตอาสาช่วยงานลงทะเบียน Open House 2026">
         </div>
 
         <div class="form-row">
@@ -89,7 +95,7 @@
               <option value="general">กิจกรรมทั่วไปและเสริมสร้างคุณธรรม</option>
             </select>
           </div>
-          
+
           <div class="form-group">
             <label class="form-label">จำนวนชั่วโมงที่ยื่นขอ <span style="color:var(--accent-rose);">*</span></label>
             <input type="number" class="form-input" id="claimHours" min="1" max="50" value="6" required>
@@ -110,16 +116,20 @@
 
         <div class="form-group">
           <label class="form-label">รายละเอียดสรุปสิ่งที่เรียนรู้หรือปฏิบัติงาน</label>
-          <textarea class="form-textarea" id="claimDesc" rows="3" placeholder="อธิบายงานที่ได้รับมอบหมาย หน้าที่ความรับผิดชอบ..."></textarea>
+          <textarea class="form-textarea" id="claimDesc" rows="3"
+            placeholder="อธิบายงานที่ได้รับมอบหมาย หน้าที่ความรับผิดชอบ..."></textarea>
         </div>
 
         <div class="form-group">
           <label class="form-label">แนบหลักฐานรูปภาพ / ใบประกาศ / เกียรติบัตร</label>
           <div class="file-upload-box" onclick="document.getElementById('proofFileInput').click()">
             <i class="fas fa-cloud-upload-alt" style="font-size:2rem; color:var(--primary); margin-bottom:0.5rem;"></i>
-            <div style="font-size:0.9rem; font-weight:600;" id="fileUploadLabel">คลิกเพื่อเลือกไฟล์รูปภาพหลักฐาน (JPG, PNG, PDF)</div>
-            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">รองรับไฟล์ขนาดไม่เกิน 10MB</div>
-            <input type="file" id="proofFileInput" style="display:none;" onchange="document.getElementById('fileUploadLabel').innerText = 'เลือกไฟล์เรียบร้อย: ' + this.files[0].name">
+            <div style="font-size:0.9rem; font-weight:600;" id="fileUploadLabel">คลิกเพื่อเลือกไฟล์รูปภาพหลักฐาน (JPG,
+              PNG, PDF)</div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">รองรับไฟล์ขนาดไม่เกิน 10MB
+            </div>
+            <input type="file" id="proofFileInput" style="display:none;"
+              onchange="document.getElementById('fileUploadLabel').innerText = 'เลือกไฟล์เรียบร้อย: ' + this.files[0].name">
           </div>
         </div>
 
@@ -149,4 +159,5 @@
   <script src="js/data.js"></script>
   <script src="js/app.js"></script>
 </body>
+
 </html>
